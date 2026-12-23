@@ -28,10 +28,33 @@ You need a C++17 compiler (g++, clang, or Visual Studio).
 You can also paste the code into an online compiler like onlinegdb.com.
 
 ## Example output
+The secret values change every run because they are random.
+
+    [1] Alice generates her key pair
+      secret s[0] (small!)   = [2, 0, 0, -1, 2, -1, 0, 1, ...]
+      public t[0] (looks random) = [2215, 2599, 1619, 613, 83, 1380, 263, 3104, ...]
+      -> Alice sends her public key (A, t) to Bob.
+
+    [2] Bob picks a random 256-bit secret and encapsulates it
+      Bob's secret:   792a4ea0ca5426558f09ed29d93ac4a510b4e446f26a141501d58298446ee448
+      -> Bob sends the ciphertext (u, v) to Alice.
+
     [3] Alice decapsulates with her secret key s
-      Largest leftover noise: 125  (must stay below q/4 = 832 to decode correctly)
+      Alice's secret: 792a4ea0ca5426558f09ed29d93ac4a510b4e446f26a141501d58298446ee448
+      Largest leftover noise: 110  (must stay below q/4 = 832 to decode correctly)
+
       RESULT: SUCCESS - both sides share the same key!
 
+    [4] Eve (eavesdropper) intercepts everything but guesses the key
+      Eve's result:   1556c0d936095741c2ecfd4b626b95464d0c97b1bc4ef1435a084b4b8787ac8f
+      Wrong bits: 137 / 256  (about 128 = pure guessing)
+
+    [5] Sizes and speed (this simplified version)
+      Public key t : 1152 bytes (+32-byte seed for A in real ML-KEM = 1184)
+      Ciphertext   : 1536 bytes (real ML-KEM-768 compresses this to 1088)
+      Compare: X25519 (classical) public key = 32 bytes
+
+> ⚠️ Educational only, not secure for real use. Real software should use a vetted library such as liboqs or OpenSSL 3.5+.
 
 
 ## Author
