@@ -1,5 +1,3 @@
-# C-demo-of-post-quantum-key-exchange-simplified-ML-KEM-Kyber-
-C++ demo of post-quantum key exchange using a simplified version of ML-KEM (Kyber)C++ demo of post-quantum key exchange using a simplified version of ML-KEM (Kyber)
 # Post-Quantum Key Exchange Demo (Simplified ML-KEM / Kyber)
 
 A C++ program that shows how lattice-based post-quantum cryptography works,
@@ -37,4 +35,4 @@ You can also paste the code into an online compiler like onlinegdb.com.
 
 
 ## Author
-[Joseph Yammine] – Computer Science student, Notre Dame University – Louaize (NDU), Lebanon
+Joseph Yammine – Computer Science student, Notre Dame University – Louaize (NDU), Lebanon
